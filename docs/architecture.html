@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Architecture — App Dev Planner</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; padding: 40px 24px; }
+  h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #64748b; font-size: 14px; margin-bottom: 40px; }
+  .section { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; margin-bottom: 28px; }
+  .section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #3b82f6; margin-bottom: 20px; }
+  .mermaid { display: flex; justify-content: center; }
+
+  /* Stack grid */
+  .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stack-layer { border-radius: 12px; padding: 16px; }
+  .stack-layer h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .stack-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .stack-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .stack-item .label { font-size: 13px; font-weight: 500; }
+  .stack-item .desc { font-size: 11px; margin-top: 1px; }
+
+  .layer-frontend { background: #eff6ff; }
+  .layer-frontend h3 { color: #1d4ed8; }
+  .layer-frontend .dot { background: #3b82f6; }
+  .layer-frontend .label { color: #1e40af; }
+  .layer-frontend .desc { color: #60a5fa; }
+
+  .layer-backend { background: #f0fdf4; }
+  .layer-backend h3 { color: #15803d; }
+  .layer-backend .dot { background: #22c55e; }
+  .layer-backend .label { color: #166534; }
+  .layer-backend .desc { color: #4ade80; }
+
+  .layer-infra { background: #fdf4ff; }
+  .layer-infra h3 { color: #7e22ce; }
+  .layer-infra .dot { background: #a855f7; }
+  .layer-infra .label { color: #6b21a8; }
+  .layer-infra .desc { color: #c084fc; }
+
+  /* Data model */
+  .db-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .db-table { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+  .db-table-header { background: #1e293b; color: white; font-size: 12px; font-weight: 600; padding: 10px 14px; }
+  .db-table-row { font-size: 12px; padding: 7px 14px; border-top: 1px solid #f1f5f9; color: #475569; }
+  .db-table-row .pk { color: #f59e0b; font-weight: 600; font-size: 10px; margin-left: 6px; }
+  .db-table-row .fk { color: #3b82f6; font-weight: 600; font-size: 10px; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<h1>App Dev Planner — Architecture</h1>
+<p class="subtitle">Struktur teknis, stack, dan alur data aplikasi</p>
+
+<!-- 1. Tech Stack -->
+<div class="section">
+  <div class="section-title">Tech Stack</div>
+  <div class="stack-grid">
+    <div class="stack-layer layer-frontend">
+      <h3>Frontend</h3>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Next.js 16</div><div class="desc">Framework React, App Router</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">TypeScript</div><div class="desc">Type safety</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Tailwind CSS v4</div><div class="desc">Styling utility-first</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">docx.js</div><div class="desc">Generate file Word</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">file-saver</div><div class="desc">Download file di browser</div></div>
+      </div>
+    </div>
+
+    <div class="stack-layer layer-backend">
+      <h3>Backend & Database</h3>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Supabase</div><div class="desc">PostgreSQL + Auth + RLS</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Next.js API Routes</div><div class="desc">Server-side logic</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">@supabase/ssr</div><div class="desc">Auth di server component</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Row Level Security</div><div class="desc">Isolasi data per user</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Middleware</div><div class="desc">Proteksi route dashboard</div></div>
+      </div>
+    </div>
+
+    <div class="stack-layer layer-infra">
+      <h3>Infrastructure</h3>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Vercel</div><div class="desc">Hosting & deployment</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">Supabase Cloud</div><div class="desc">Database & Auth hosting</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">GitHub</div><div class="desc">Version control & CI/CD</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="dot"></div>
+        <div><div class="label">.env.local</div><div class="desc">Secrets management</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. User Flow -->
+<div class="section">
+  <div class="section-title">User Flow</div>
+  <div class="mermaid">
+flowchart TD
+    A([Buka App]) --> B{Sudah Login?}
+    B -- Tidak --> C[/login]
+    B -- Ya --> D[/dashboard]
+    C --> E[Register / Login]
+    E --> D
+    D --> F[Lihat daftar project]
+    F --> G[+ Buat Project Baru]
+    G --> H[/projects/new\nIsi nama & jenis app]
+    H --> I[/projects/id/brainstorming\n12 section pertanyaan]
+    I --> J{Semua section\nterisi?}
+    J -- Belum --> I
+    J -- Selesai --> K[/projects/id/preview\nGenerate dokumen]
+    K --> L{Puas dengan\ndokumen?}
+    L -- Edit --> I
+    L -- Lanjut --> M[/projects/id/export]
+    M --> N([Download .docx / .md])
+
+    style A fill:#3b82f6,color:#fff,stroke:none
+    style N fill:#22c55e,color:#fff,stroke:none
+    style D fill:#8b5cf6,color:#fff,stroke:none
+  </div>
+</div>
+
+<!-- 3. App Structure -->
+<div class="section">
+  <div class="section-title">Struktur Folder</div>
+  <div class="mermaid">
+flowchart LR
+    ROOT[app_dev_planner/] --> APP[app/]
+    ROOT --> LIB[lib/]
+    ROOT --> MW[middleware.ts]
+    ROOT --> ENV[.env.local]
+
+    APP --> AUTH_G["(auth)/"]
+    APP --> DASHBOARD[dashboard/]
+    APP --> PROJECTS[projects/]
+    APP --> AUTH_ROUTE[auth/logout/]
+    APP --> LAYOUT[layout.tsx]
+    APP --> PAGE[page.tsx]
+
+    AUTH_G --> LOGIN[login/page.tsx]
+    AUTH_G --> REGISTER[register/page.tsx]
+
+    PROJECTS --> NEW[new/page.tsx]
+    PROJECTS --> ID["[id]/"]
+    ID --> BRAIN[brainstorming/page.tsx]
+    ID --> PREVIEW[preview/page.tsx]
+    ID --> EXPORT[export/page.tsx\nExportButtons.tsx]
+
+    LIB --> SC[supabase-server.ts\nServer Components]
+    LIB --> BC[supabase-browser.ts\nClient Components]
+    LIB --> SB[supabase.ts]
+
+    style ROOT fill:#1e293b,color:#fff,stroke:none
+    style APP fill:#3b82f6,color:#fff,stroke:none
+    style LIB fill:#8b5cf6,color:#fff,stroke:none
+  </div>
+</div>
+
+<!-- 4. Database Schema -->
+<div class="section">
+  <div class="section-title">Database Schema (Supabase / PostgreSQL)</div>
+  <div class="db-grid">
+    <div class="db-table">
+      <div class="db-table-header">auth.users (Supabase built-in)</div>
+      <div class="db-table-row">id <span class="pk">PK</span></div>
+      <div class="db-table-row">email</div>
+      <div class="db-table-row">raw_user_meta_data (name)</div>
+      <div class="db-table-row">created_at</div>
+    </div>
+    <div class="db-table">
+      <div class="db-table-header">projects</div>
+      <div class="db-table-row">id <span class="pk">PK</span></div>
+      <div class="db-table-row">user_id <span class="fk">FK → auth.users</span></div>
+      <div class="db-table-row">project_name</div>
+      <div class="db-table-row">app_type</div>
+      <div class="db-table-row">description</div>
+      <div class="db-table-row">status (draft/done)</div>
+      <div class="db-table-row">created_at / updated_at</div>
+    </div>
+    <div class="db-table">
+      <div class="db-table-header">brainstorming_answers</div>
+      <div class="db-table-row">id <span class="pk">PK</span></div>
+      <div class="db-table-row">project_id <span class="fk">FK → projects</span></div>
+      <div class="db-table-row">section</div>
+      <div class="db-table-row">question_key</div>
+      <div class="db-table-row">question_text</div>
+      <div class="db-table-row">answer</div>
+      <div class="db-table-row">created_at / updated_at</div>
+    </div>
+    <div class="db-table">
+      <div class="db-table-header">generated_documents</div>
+      <div class="db-table-row">id <span class="pk">PK</span></div>
+      <div class="db-table-row">project_id <span class="fk">FK → projects</span></div>
+      <div class="db-table-row">title</div>
+      <div class="db-table-row">content (markdown)</div>
+      <div class="db-table-row">format</div>
+      <div class="db-table-row">version</div>
+      <div class="db-table-row">created_at / updated_at</div>
+    </div>
+    <div class="db-table">
+      <div class="db-table-header">export_history</div>
+      <div class="db-table-row">id <span class="pk">PK</span></div>
+      <div class="db-table-row">project_id <span class="fk">FK → projects</span></div>
+      <div class="db-table-row">document_id <span class="fk">FK → generated_documents</span></div>
+      <div class="db-table-row">export_format</div>
+      <div class="db-table-row">file_url</div>
+      <div class="db-table-row">created_at</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Auth & Security Flow -->
+<div class="section">
+  <div class="section-title">Auth & Security Flow</div>
+  <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant Browser
+    participant Middleware
+    participant NextJS as Next.js Server
+    participant Supabase
+
+    User->>Browser: Akses /dashboard
+    Browser->>Middleware: Request + cookies
+    Middleware->>Supabase: getUser() via cookies
+    Supabase-->>Middleware: user / null
+
+    alt Tidak login
+        Middleware-->>Browser: Redirect /login
+    else Sudah login
+        Middleware-->>NextJS: Lanjut ke page
+        NextJS->>Supabase: Query data (RLS aktif)
+        Supabase-->>NextJS: Hanya data milik user
+        NextJS-->>Browser: Render halaman
+    end
+  </div>
+</div>
+
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' })</script>
+</body>
+</html>
