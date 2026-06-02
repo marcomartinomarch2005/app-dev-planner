@@ -2,7 +2,19 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-server'
 
-function generateDocument(project: any, answers: any[]) {
+interface ProjectRecord {
+  project_name: string
+  app_type: string | null
+  description: string | null
+}
+
+interface AnswerRecord {
+  section: string
+  question_key: string
+  answer: string | null
+}
+
+function generateDocument(project: ProjectRecord, answers: AnswerRecord[]) {
   const get = (section: string, key: string) =>
     answers.find(a => a.section === section && a.question_key === key)?.answer || '-'
 

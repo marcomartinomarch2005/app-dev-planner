@@ -147,6 +147,12 @@ const SECTIONS = [
   },
 ]
 
+interface BrainstormingAnswerRow {
+  section: string
+  question_key: string
+  answer: string | null
+}
+
 export default function BrainstormingPage() {
   const router = useRouter()
   const params = useParams()
@@ -174,7 +180,7 @@ export default function BrainstormingPage() {
 
       if (existing && existing.length > 0) {
         const loaded: Record<string, Record<string, string>> = {}
-        existing.forEach((row: any) => {
+        ;(existing as BrainstormingAnswerRow[]).forEach(row => {
           if (!loaded[row.section]) loaded[row.section] = {}
           loaded[row.section][row.question_key] = row.answer || ''
         })

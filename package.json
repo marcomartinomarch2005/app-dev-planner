@@ -1,7 +1,16 @@
 {
-  "name": "app_dev_planner",
+  "name": "app-dev-planner",
   "version": "0.1.0",
-  "private": true,
+  "description": "Open-source planning workspace for turning app ideas into structured technical specifications and implementation roadmaps.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcomartinomarch2005/app-dev-planner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcomartinomarch2005/app-dev-planner/issues"
+  },
+  "homepage": "https://github.com/marcomartinomarch2005/app-dev-planner#readme",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
