@@ -2,37 +2,44 @@
 
 Place public-ready screenshots for the README, demo materials, and release notes in this directory.
 
-## Recommended Screenshots
+The current README expects these three files. They were not available in the Codex workspace during this documentation update, so the maintainer should add them manually before public release.
 
-- Landing page
-- Dashboard
-- New project form
-- Brainstorming flow
-- Blueprint preview
-- Export page
+## Expected Public README Screenshots
 
-## Naming Convention
+### `landing-hero.png`
 
-Use lowercase, hyphen-separated filenames:
+Landing hero section from the live demo.
 
-```text
-01-landing-page.png
-02-dashboard.png
-03-new-project-form.png
-04-brainstorming-flow.png
-05-blueprint-preview.png
-06-export-page.png
-```
+Should show:
 
-If multiple viewport sizes are needed, add a suffix:
+- the App Planner navigation;
+- the headline "Ubah ide aplikasimu jadi rencana yang siap dibangun";
+- the main CTA.
 
-```text
-01-landing-page-desktop.png
-01-landing-page-mobile.png
-```
+### `features-workflow.png`
 
-## Privacy Reminder
+Feature cards and simple workflow section.
 
-Use sample data only. Do not include real user data, private project information, email addresses, API keys, database URLs, browser profile details, or internal workspace information.
+Should show:
 
-Before committing screenshots, check that no private information appears in the browser UI, address bar, developer tools, terminal windows, or page content.
+- "Semua yang kamu butuhkan, dalam satu tempat";
+- feature cards for brainstorming, technical document generation, and export;
+- "Cara kerjanya sederhana" workflow steps.
+
+### `audience-cta.png`
+
+Audience fit section and final CTA.
+
+Should show:
+
+- "Cocok untuk kamu yang...";
+- the target audience list;
+- "Siap mulai merencanakan?" CTA.
+
+## Guidelines
+
+- Use demo/dummy data only.
+- Do not include private user data, real customer data, credentials, tokens, API keys, or private project names.
+- Prefer 16:9 or wide desktop screenshots.
+- Keep browser chrome acceptable only if it helps prove live deployment; otherwise crop cleanly.
+- Check that no private information appears in browser UI, address bars, developer tools, terminal windows, or page content.

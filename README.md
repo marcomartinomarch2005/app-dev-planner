@@ -4,6 +4,26 @@ App Dev Planner is an open-source planning workspace for turning rough app ideas
 
 The project is currently an early MVP under active development. It is being prepared for a stronger public/open-source release posture, but it should still be treated as a work in progress.
 
+## Live Demo
+
+https://app-dev-planner.vercel.app
+
+## Screenshots
+
+Screenshots are expected in `docs/screenshots/`. If they are missing, add the three files listed in [docs/screenshots/README.md](./docs/screenshots/README.md).
+
+### Landing Page
+
+![App Planner landing hero](docs/screenshots/landing-hero.png)
+
+### Features and Workflow
+
+![App Planner features and workflow](docs/screenshots/features-workflow.png)
+
+### Audience Fit and CTA
+
+![App Planner audience fit and CTA](docs/screenshots/audience-cta.png)
+
 ## Problem
 
 Early app ideas often live across chat logs, notes, screenshots, and unfinished documents. That makes it hard for builders to clarify scope, identify technical risks, and hand a project to a developer or AI coding agent with enough context.
@@ -42,7 +62,7 @@ Based on the current codebase, App Dev Planner includes:
 - Database migrations are not yet included in the repository.
 - Automated tests are not yet present.
 - CI is limited to dependency install, lint, and build checks.
-- Screenshots, demo video, and hosted demo links still need to be added.
+- Screenshot image files and demo video still need to be added.
 - Some generated blueprint sections describe intended architecture and future capabilities, not all of which are implemented as app routes today.
 
 ## Tech stack
@@ -133,21 +153,6 @@ The app assumes authenticated users can only access their own project data. Befo
 
 See [docs/SUPABASE_SETUP.md](./docs/SUPABASE_SETUP.md) for setup notes, schema outline, and RLS reminders.
 
-## Screenshots and demo
-
-Screenshots and demo materials are still pending.
-
-Suggested additions before public launch:
-
-- Landing page screenshot.
-- Dashboard screenshot with sample data.
-- Brainstorming flow screenshot.
-- Generated blueprint preview screenshot.
-- Exported HTML/Markdown sample.
-- Short demo video or hosted demo link.
-
-See [docs/screenshots/README.md](./docs/screenshots/README.md) for screenshot placement, naming, and privacy guidance.
-
 ## Documentation
 
 - [Supabase setup](./docs/SUPABASE_SETUP.md)
@@ -155,6 +160,9 @@ See [docs/screenshots/README.md](./docs/screenshots/README.md) for screenshot pl
 - [Issue backlog drafts](./docs/ISSUE_BACKLOG.md)
 - [Screenshot guidance](./docs/screenshots/README.md)
 - [Open-source application notes](./docs/OPEN_SOURCE_APPLICATION_NOTES.md)
+- [Release notes draft](./docs/RELEASE_NOTES_v0.1.0.md)
+- [Security review notes](./SECURITY_REVIEW_NOTES.md)
+- [Next.js/PostCSS audit review](./docs/NEXT_POSTCSS_AUDIT_REVIEW.md)
 
 ## Roadmap
 
