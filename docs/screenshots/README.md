@@ -2,9 +2,9 @@
 
 Place public-ready screenshots for the README, demo materials, and release notes in this directory.
 
-The current README expects these three files. They were not available in the Codex workspace during this documentation update, so the maintainer should add them manually before public release.
+The current README includes these three public demo screenshots.
 
-## Expected Public README Screenshots
+## Included Public README Screenshots
 
 ### `landing-hero.png`
 

@@ -10,7 +10,7 @@ https://app-dev-planner.vercel.app
 
 ## Screenshots
 
-Screenshots are expected in `docs/screenshots/`. If they are missing, add the three files listed in [docs/screenshots/README.md](./docs/screenshots/README.md).
+The screenshots below are captured from the live demo.
 
 ### Landing Page
 
