@@ -131,6 +131,8 @@ The code currently reads and writes these tables:
 
 The app assumes authenticated users can only access their own project data. Before a public demo or production deployment, confirm Row Level Security policies, table constraints, and delete behavior in Supabase.
 
+See [docs/SUPABASE_SETUP.md](./docs/SUPABASE_SETUP.md) for setup notes, schema outline, and RLS reminders.
+
 ## Screenshots and demo
 
 Screenshots and demo materials are still pending.
@@ -143,6 +145,16 @@ Suggested additions before public launch:
 - Generated blueprint preview screenshot.
 - Exported HTML/Markdown sample.
 - Short demo video or hosted demo link.
+
+See [docs/screenshots/README.md](./docs/screenshots/README.md) for screenshot placement, naming, and privacy guidance.
+
+## Documentation
+
+- [Supabase setup](./docs/SUPABASE_SETUP.md)
+- [Public release checklist](./docs/PUBLIC_RELEASE_CHECKLIST.md)
+- [Issue backlog drafts](./docs/ISSUE_BACKLOG.md)
+- [Screenshot guidance](./docs/screenshots/README.md)
+- [Open-source application notes](./docs/OPEN_SOURCE_APPLICATION_NOTES.md)
 
 ## Roadmap
 
