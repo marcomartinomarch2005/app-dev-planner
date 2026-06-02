@@ -41,6 +41,8 @@ This repository uses Next.js 16, and the project instructions note that this ver
 
 ## Recommended Next Action
 
+See [docs/NEXT_POSTCSS_AUDIT_REVIEW.md](./docs/NEXT_POSTCSS_AUDIT_REVIEW.md) for the dedicated investigation notes.
+
 Open a dedicated Next.js security update PR to:
 
 - review the relevant Next.js release notes and advisories;
