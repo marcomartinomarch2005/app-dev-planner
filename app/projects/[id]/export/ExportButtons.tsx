@@ -217,7 +217,7 @@ function mvpHTML(mustHave: string, canWait: string): string {
   </div>`
 }
 
-function generateHTML(content: string, projectName: string): string {
+function generateHTML(content: string): string {
   const { h1, subtitle, sections } = parseMarkdown(content)
 
   const sectionColors = [
@@ -249,6 +249,18 @@ function generateHTML(content: string, projectName: string): string {
   const userFlowMermaid = flowText ? generateUserFlowMermaid(flowText) : ''
   const problemMermaid = (problem || solution) ? generateProblemSolutionMermaid(problem, solution, manual, auto) : ''
   const techStackMermaid = generateTechStackMermaid(sections)
+  const planningDiagramsHTML = [
+    problemMermaid ? `
+<div class="divider"><h2>Problem and Solution Flow</h2></div>
+<div class="diagram-box">
+<div class="mermaid">${problemMermaid}</div>
+</div>` : '',
+    userFlowMermaid ? `
+<div class="divider"><h2>User Flow Diagram</h2></div>
+<div class="diagram-box">
+<div class="mermaid">${userFlowMermaid}</div>
+</div>` : '',
+  ].join('')
 
   const sectionsHTML = sections.map((sec, i) => {
     const color = sectionColors[i % sectionColors.length]
@@ -367,6 +379,8 @@ ${execSummary ? `
 <div class="divider"><h2>Dokumen Perencanaan Teknis</h2></div>
 <div class="grid-2">${sectionsHTML}</div>
 
+${planningDiagramsHTML}
+
 <div class="divider"><h2>Tech Stack Interaction Diagram</h2></div>
 <div class="diagram-box">
 <div class="mermaid">${techStackMermaid}</div>
@@ -386,7 +400,7 @@ export default function ExportButtons({ content, projectName }: { content: strin
 
   function exportHTML() {
     setLoadingHtml(true)
-    const html = generateHTML(content, projectName)
+    const html = generateHTML(content)
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' })
     saveAs(blob, `${projectName.replace(/\s+/g, '_')}_Blueprint.html`)
     setLoadingHtml(false)
