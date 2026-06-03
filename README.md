@@ -62,7 +62,7 @@ Based on the current codebase, App Dev Planner includes:
 - Database migrations are not yet included in the repository.
 - Automated tests are not yet present.
 - CI is limited to dependency install, lint, and build checks.
-- Screenshot image files and demo video still need to be added.
+- A short walkthrough video is not yet included.
 - Some generated blueprint sections describe intended architecture and future capabilities, not all of which are implemented as app routes today.
 
 ## Tech stack
